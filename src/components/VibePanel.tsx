@@ -114,9 +114,11 @@ export function VibePanel({ spec, aiConfig, onApplyPatch, onSwitchToPro }: VibeP
         <div className="min-w-0">
           <h2 className="text-sm font-semibold text-slate-100 truncate">AI 结构对话</h2>
           <p className="text-[11px] text-slate-400 mt-0.5 truncate">
-            {aiConfig.provider === 'built-in-gemini' || !aiConfig.apiKey
-              ? '内置 Google Gemini (gemini-4-hydrogen)'
-              : `自定义模型 · ${aiConfig.model}`}
+            {aiConfig.provider === 'built-in-modelbest'
+              ? `面壁 ModelBest (${aiConfig.model || 'MiniCPM-V-4.7-35B-A3B'})`
+              : aiConfig.provider === 'built-in-gemini' || !aiConfig.apiKey
+                ? '内置 Google Gemini (gemini-4-hydrogen)'
+                : `自定义模型 · ${aiConfig.model}`}
           </p>
         </div>
         <button
@@ -233,7 +235,9 @@ export function VibePanel({ spec, aiConfig, onApplyPatch, onSwitchToPro }: VibeP
 
         {busy && (
           <div className="rounded-lg px-3 py-2 text-xs bg-[#1C222D] border border-blue-500/30 text-blue-200 mr-2">
-            Google Gemini 正在推演产品结构与参数补丁...
+            {aiConfig.provider === 'built-in-modelbest'
+              ? `面壁 ${aiConfig.model || 'MiniCPM-V-4.7-35B-A3B'} 正在推演产品结构与几何求解...`
+              : 'AI 架构师正在推演产品结构与几何求解...'}
           </div>
         )}
         <div ref={messagesEndRef} />

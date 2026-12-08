@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Check, Copy, FolderSync, Globe, Play, Plug, Terminal, X } from 'lucide-react';
 import type { AiChannelConfig, ProductSpec } from '../types/spec';
+import { fetchAiServerStatus, type AiServerStatus } from '../services/aiService';
 import { COMPANION_BRIDGE_SCRIPT, type LocalBridgeState, syncSpecToLocalFile } from '../services/localBridge';
 
 interface AiMcpModalProps {
@@ -40,6 +41,13 @@ export function AiMcpModal({
   const [copiedScript, setCopiedScript] = useState(false);
   const [cliPrompt, setCliPrompt] = useState('分析当前 ProductSpec 的竞品差距并输出优化建议');
   const [fsSyncStatus, setFsSyncStatus] = useState<string>('');
+  const [serverStatus, setServerStatus] = useState<AiServerStatus | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    setDraft(aiConfig);
+    fetchAiServerStatus().then(setServerStatus).catch(() => {});
+  }, [open, aiConfig]);
 
   if (!open) return null;
 
@@ -139,39 +147,97 @@ export function AiMcpModal({
         <div className="flex-1 overflow-y-auto p-5 text-xs space-y-4">
           {tab === 'llm' && (
             <div className="space-y-4">
-              <div className="p-3.5 rounded-lg bg-[#0E1116] border border-emerald-500/35 space-y-1">
-                <div className="flex items-center justify-between">
-                  <span className="font-medium text-emerald-300">
-                    内置 Google Gemini AI（服务端已自动配置）
-                  </span>
-                  <span className="font-mono-tabular text-[11px] text-emerald-200">
-                    gemini-4-hydrogen
-                  </span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div className="p-3 rounded-lg bg-[#0E1116] border border-emerald-500/35 space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-medium text-emerald-300">内置 Google Gemini</span>
+                    <span className="font-mono-tabular text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-200">
+                      {serverStatus ? (serverStatus.gemini.configured ? '服务端已就绪' : '未配置') : 'gemini-4-hydrogen'}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-slate-400 leading-relaxed">
+                    支持 ReAct 工具调用、ToT 分支与 Google Search 联网竞品调研。
+                  </p>
                 </div>
-                <p className="text-[11px] text-slate-400 leading-relaxed">
-                  新建想法自动生成整机方案、快速模式对话修改与步骤 2 Google Search 联网竞品调研默认由服务端 Google Gemini 驱动，无需手动填写密钥。
-                </p>
+
+                <div className="p-3 rounded-lg bg-[#0E1116] border border-blue-500/35 space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-medium text-blue-300">内置面壁 ModelBest</span>
+                    <span className="font-mono-tabular text-[10px] px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-200">
+                      {serverStatus
+                        ? serverStatus.modelbest.configured
+                          ? '测试额度已就绪'
+                          : '未配置'
+                        : 'MiniCPM-V-4.7-35B-A3B'}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-slate-400 leading-relaxed">
+                    服务端直连 api.modelbest.cn，共享 ReAct 工具调用与几何求解内核。
+                  </p>
+                </div>
               </div>
 
               <label className="block space-y-1">
                 <span className="text-slate-300 font-medium">AI 通道模式</span>
                 <select
+                  aria-label="选择 AI 通道模式"
                   value={draft.provider}
-                  onChange={(e) =>
+                  onChange={(e) => {
+                    const nextProvider = e.target.value as AiChannelConfig['provider'];
                     setDraft({
                       ...draft,
-                      provider: e.target.value as AiChannelConfig['provider'],
-                    })
-                  }
+                      provider: nextProvider,
+                      model:
+                        nextProvider === 'built-in-modelbest'
+                          ? draft.model && draft.model !== 'gemini-4-hydrogen' && !draft.model.startsWith('gpt-')
+                            ? draft.model
+                            : serverStatus?.modelbest.defaultModel || 'MiniCPM-V-4.7-35B-A3B'
+                          : nextProvider === 'built-in-gemini'
+                            ? 'gemini-4-hydrogen'
+                            : draft.model,
+                      baseUrl:
+                        nextProvider === 'built-in-modelbest'
+                          ? serverStatus?.modelbest.baseUrl || 'https://api.modelbest.cn/v1'
+                          : draft.baseUrl,
+                    });
+                  }}
                   className="w-full bg-[#0E1116] border border-[#262E3D] rounded px-2.5 py-2 text-slate-100"
                 >
-                  <option value="built-in-gemini">内置 Google Gemini（推荐 · 零配置）</option>
-                  <option value="openai-compatible">自定义外部 OpenAI 兼容接口</option>
+                  <option value="built-in-gemini">内置 Google Gemini（默认 · gemini-4-hydrogen）</option>
+                  <option value="built-in-modelbest">内置面壁 ModelBest（免费测试账号 · 服务端直连）</option>
+                  <option value="openai-compatible">自定义外部 OpenAI 兼容接口（服务端代理 ReAct）</option>
                   <option value="anthropic">自定义外部 Anthropic 接口</option>
                 </select>
               </label>
 
-              {draft.provider !== 'built-in-gemini' && (
+              {draft.provider === 'built-in-modelbest' && (
+                <div className="space-y-2 pt-2 border-t border-[#262E3D]">
+                  <label className="block space-y-1">
+                    <span className="text-slate-300 font-medium">面壁 ModelBest 模型选择</span>
+                    <select
+                      aria-label="选择面壁模型"
+                      value={draft.model || 'MiniCPM-V-4.7-35B-A3B'}
+                      onChange={(e) => setDraft({ ...draft, model: e.target.value })}
+                      className="w-full bg-[#0E1116] border border-[#262E3D] rounded px-2.5 py-2 font-mono-tabular text-slate-100"
+                    >
+                      <option value="MiniCPM-V-4.7-35B-A3B">
+                        MiniCPM-V-4.7-35B-A3B（推荐 · 35B MoE · 极速 Function Calling）
+                      </option>
+                      <option value="MiniCPM5-15B-A2.5B">
+                        MiniCPM5-15B-A2.5B（15B MoE · 512K · 深度思考推理）
+                      </option>
+                      <option value="MiniCPM-V-4.7-1B">
+                        MiniCPM-V-4.7-1B（1.3B 端侧轻量 · 极低延迟）
+                      </option>
+                    </select>
+                  </label>
+                  <div className="text-[11px] text-slate-400">
+                    密钥已由服务端 <code className="text-slate-300">.env</code> 安全托管，无需在浏览器填写 Token。
+                  </div>
+                </div>
+              )}
+
+              {(draft.provider === 'openai-compatible' || draft.provider === 'anthropic') && (
                 <div className="space-y-3 pt-2 border-t border-[#262E3D]">
                   <div className="grid grid-cols-2 gap-3">
                     <label className="space-y-1">
@@ -180,7 +246,7 @@ export function AiMcpModal({
                         type="text"
                         value={draft.model}
                         onChange={(e) => setDraft({ ...draft, model: e.target.value })}
-                        placeholder="gpt-4o-mini / claude-sonnet-4-5"
+                        placeholder="gpt-4o-mini / MiniCPM-V-4.7-35B-A3B"
                         className="w-full bg-[#0E1116] border border-[#262E3D] rounded px-2.5 py-2 font-mono-tabular text-slate-100"
                       />
                     </label>

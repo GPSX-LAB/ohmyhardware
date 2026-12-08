@@ -60,6 +60,47 @@ export async function fetchGeminiServerStatus(): Promise<GeminiServerStatus> {
   }
 }
 
+export interface AiServerStatus {
+  gemini: {
+    configured: boolean;
+    model: string;
+  };
+  modelbest: {
+    configured: boolean;
+    baseUrl: string;
+    defaultModel: string;
+    models: string[];
+  };
+}
+
+export async function fetchAiServerStatus(): Promise<AiServerStatus> {
+  try {
+    const res = await fetch('/api/ai/status');
+    if (!res.ok) {
+      return {
+        gemini: { configured: false, model: 'gemini-4-hydrogen' },
+        modelbest: {
+          configured: false,
+          baseUrl: 'https://api.modelbest.cn/v1',
+          defaultModel: 'MiniCPM-V-4.7-35B-A3B',
+          models: ['MiniCPM-V-4.7-35B-A3B', 'MiniCPM5-15B-A2.5B', 'MiniCPM-V-4.7-1B'],
+        },
+      };
+    }
+    return (await res.json()) as AiServerStatus;
+  } catch {
+    return {
+      gemini: { configured: false, model: 'gemini-4-hydrogen' },
+      modelbest: {
+        configured: false,
+        baseUrl: 'https://api.modelbest.cn/v1',
+        defaultModel: 'MiniCPM-V-4.7-35B-A3B',
+        models: ['MiniCPM-V-4.7-35B-A3B', 'MiniCPM5-15B-A2.5B', 'MiniCPM-V-4.7-1B'],
+      },
+    };
+  }
+}
+
 function extractJsonObject(raw: string): Record<string, unknown> | null {
   const fenced = raw.match(/```(?:json)?\s*([\s\S]*?)```/i);
   const candidate = fenced ? fenced[1].trim() : raw.trim();
@@ -125,11 +166,40 @@ async function callExternalBrowserLlm(
 }
 
 /**
- * Generates a full ProductSpec from a new hardware idea via server-side Google Gemini.
+ * Generates a full ProductSpec from a new hardware idea via the active server AI provider (Gemini or ModelBest/OpenAI-compatible).
  */
-export async function generateSpecFromIdeaWithGemini(
+export async function generateSpecFromIdea(
   input: NewProjectInput,
+  config?: AiChannelConfig,
 ): Promise<{ spec: ProductSpec; model: string }> {
+  const useOpenAi =
+    config?.provider === 'built-in-modelbest' ||
+    (config?.provider === 'openai-compatible' && Boolean(config.apiKey.trim()));
+
+  if (useOpenAi && config) {
+    const res = await fetch('/api/openai/idea-to-spec', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        ...input,
+        provider: config.provider,
+        baseUrl: config.baseUrl,
+        apiKey: config.provider === 'built-in-modelbest' ? '' : config.apiKey,
+        model: config.model,
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(
+        typeof data.error === 'string' ? data.error : `方案生成失败 (HTTP ${res.status})`,
+      );
+    }
+    return {
+      spec: data.spec as ProductSpec,
+      model: String(data.model || config.model || 'MiniCPM-V-4.7-35B-A3B'),
+    };
+  }
+
   const res = await fetch('/api/gemini/idea-to-spec', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -137,12 +207,20 @@ export async function generateSpecFromIdeaWithGemini(
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(typeof data.error === 'string' ? data.error : `Gemini 生成失败 (HTTP ${res.status})`);
+    throw new Error(
+      typeof data.error === 'string' ? data.error : `Gemini 生成失败 (HTTP ${res.status})`,
+    );
   }
   return {
     spec: data.spec as ProductSpec,
     model: String(data.model || 'gemini-4-hydrogen'),
   };
+}
+
+export async function generateSpecFromIdeaWithGemini(
+  input: NewProjectInput,
+): Promise<{ spec: ProductSpec; model: string }> {
+  return generateSpecFromIdea(input);
 }
 
 export interface SpecChatResponse {
@@ -159,12 +237,58 @@ export interface SpecChatResponse {
   };
 }
 
+function parseServerDesignChatResponse(data: Record<string, unknown>, fallbackModel: string): SpecChatResponse {
+  return {
+    patch: (data.patch ?? {}) as DeepPartial<ProductSpec>,
+    reply: String(data.reply ?? '已通过 AI 架构师与几何内核更新产品定义。'),
+    usedLiveApi: true,
+    model: String(data.model || fallbackModel),
+    agentTrace: Array.isArray(data.agentTrace) ? (data.agentTrace as AgentTraceStep[]) : undefined,
+    candidates: Array.isArray(data.candidates)
+      ? (data.candidates as DesignCandidateBranch[])
+      : undefined,
+    clearance:
+      data.clearance && typeof data.clearance === 'object'
+        ? (data.clearance as SpecChatResponse['clearance'])
+        : undefined,
+  };
+}
+
 export async function runDesignChatTurn(
   prompt: string,
   spec: ProductSpec,
   config: AiChannelConfig,
   history: ChatTurn[] = [],
 ): Promise<SpecChatResponse> {
+  // Server-side OpenAI-compatible ReAct + Geometry Kernel (ModelBest or custom OpenAI)
+  if (
+    config.provider === 'built-in-modelbest' ||
+    (config.provider === 'openai-compatible' && config.apiKey.trim())
+  ) {
+    const res = await fetch('/api/openai/design-chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        provider: config.provider,
+        baseUrl: config.baseUrl,
+        apiKey: config.provider === 'built-in-modelbest' ? '' : config.apiKey,
+        model: config.model,
+        prompt,
+        spec,
+        history: history.slice(-6),
+      }),
+    });
+    const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+    if (!res.ok) {
+      throw new Error(
+        typeof data.error === 'string'
+          ? data.error
+          : `面壁/OpenAI 对话调用失败 (HTTP ${res.status})`,
+      );
+    }
+    return parseServerDesignChatResponse(data, config.model || 'MiniCPM-V-4.7-35B-A3B');
+  }
+
   // Default primary channel: Server-side Google Gemini (zero config)
   if (config.provider === 'built-in-gemini' || !config.apiKey.trim()) {
     const res = await fetch('/api/gemini/design-chat', {
@@ -172,27 +296,16 @@ export async function runDesignChatTurn(
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ prompt, spec, history: history.slice(-6) }),
     });
-    const data = await res.json().catch(() => ({}));
+    const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
     if (!res.ok) {
-      throw new Error(typeof data.error === 'string' ? data.error : `Gemini 对话调用失败 (HTTP ${res.status})`);
+      throw new Error(
+        typeof data.error === 'string' ? data.error : `Gemini 对话调用失败 (HTTP ${res.status})`,
+      );
     }
-    return {
-      patch: (data.patch ?? {}) as DeepPartial<ProductSpec>,
-      reply: String(data.reply ?? '已通过 Google Gemini 更新产品定义。'),
-      usedLiveApi: true,
-      model: String(data.model || 'gemini-4-hydrogen'),
-      agentTrace: Array.isArray(data.agentTrace) ? (data.agentTrace as AgentTraceStep[]) : undefined,
-      candidates: Array.isArray(data.candidates)
-        ? (data.candidates as DesignCandidateBranch[])
-        : undefined,
-      clearance:
-        data.clearance && typeof data.clearance === 'object'
-          ? (data.clearance as SpecChatResponse['clearance'])
-          : undefined,
-    };
+    return parseServerDesignChatResponse(data, 'gemini-4-hydrogen');
   }
 
-  // Optional custom external provider configured by user
+  // Optional custom Anthropic browser-direct provider
   const systemPrompt = `你是 ProtoAlign 硬件产品定义与工业设计架构师。根据用户的自然语言需求，输出一个 JSON 对象，格式为：
 { "reply": "中文说明你做了哪些产品定义与结构调整", "patch": { ...只包含需要修改的 ProductSpec 子字段... } }
 严禁加入任何电路走线/网表字段，只关注外形尺寸、外壳风格、物理模块、接口开孔、市场定位或 UX 屏幕页面。`;
@@ -233,6 +346,37 @@ export async function autoFillMarketResearch(
   spec: ProductSpec,
   config: AiChannelConfig,
 ): Promise<MarketResearchResult> {
+  if (
+    config.provider === 'built-in-modelbest' ||
+    (config.provider === 'openai-compatible' && config.apiKey.trim())
+  ) {
+    const res = await fetch('/api/openai/market-research', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        provider: config.provider,
+        baseUrl: config.baseUrl,
+        apiKey: config.provider === 'built-in-modelbest' ? '' : config.apiKey,
+        model: config.model,
+        spec,
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(
+        typeof data.error === 'string' ? data.error : `面壁/OpenAI 竞品调研失败 (HTTP ${res.status})`,
+      );
+    }
+    return {
+      competitors: Array.isArray(data.competitors) ? (data.competitors as CompetitorItem[]) : [],
+      subtractions: Array.isArray(data.subtractions) ? (data.subtractions as string[]) : [],
+      coreAdvantages: Array.isArray(data.coreAdvantages) ? (data.coreAdvantages as string[]) : [],
+      groundingSources: [],
+      usedLiveApi: true,
+      model: String(data.model || config.model || 'MiniCPM-V-4.7-35B-A3B'),
+    };
+  }
+
   if (config.provider === 'built-in-gemini' || !config.apiKey.trim()) {
     const res = await fetch('/api/gemini/market-research', {
       method: 'POST',

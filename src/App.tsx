@@ -900,6 +900,7 @@ export default function App() {
       {/* New Hardware Idea Project Modal */}
       <NewProjectModal
         open={newProjectModalOpen}
+        aiConfig={aiConfig}
         onClose={() => setNewProjectModalOpen(false)}
         onCreateProject={handleCreateProject}
       />

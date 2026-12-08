@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { FilePlus2, Loader2, Sparkles, X } from 'lucide-react';
-import type { EnclosureStyle, FormFactor, ProductSpec, WorkspaceMode } from '../types/spec';
+import type { AiChannelConfig, EnclosureStyle, FormFactor, ProductSpec, WorkspaceMode } from '../types/spec';
 import { createBlankSpec } from '../utils/specFactory';
-import { generateSpecFromIdeaWithGemini } from '../services/aiService';
+import { generateSpecFromIdea } from '../services/aiService';
 
 interface NewProjectModalProps {
   open: boolean;
+  aiConfig?: AiChannelConfig;
   onClose: () => void;
   onCreateProject: (spec: ProductSpec, startMode: WorkspaceMode, sourceLabel: string) => void;
 }
@@ -34,7 +35,7 @@ const IDEA_STARTERS = [
   },
 ];
 
-export function NewProjectModal({ open, onClose, onCreateProject }: NewProjectModalProps) {
+export function NewProjectModal({ open, aiConfig, onClose, onCreateProject }: NewProjectModalProps) {
   const [createMode, setCreateMode] = useState<'idea' | 'blank'>('idea');
   const [name, setName] = useState('');
   const [ideaPrompt, setIdeaPrompt] = useState('');
@@ -78,13 +79,19 @@ export function NewProjectModal({ open, onClose, onCreateProject }: NewProjectMo
 
     setBusy(true);
     try {
-      const { spec, model } = await generateSpecFromIdeaWithGemini(payload);
-      onCreateProject(spec, startMode, `Google Gemini (${model})`);
+      const { spec, model } = await generateSpecFromIdea(payload, aiConfig);
+      const sourceLabel =
+        aiConfig?.provider === 'built-in-modelbest'
+          ? `面壁 ModelBest (${model})`
+          : aiConfig?.provider === 'openai-compatible'
+            ? `外部模型 (${model})`
+            : `Google Gemini (${model})`;
+      onCreateProject(spec, startMode, sourceLabel);
       setName('');
       setIdeaPrompt('');
       onClose();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Google Gemini 生成方案失败，请重试');
+      setError(err instanceof Error ? err.message : 'AI 生成方案失败，请重试');
     } finally {
       setBusy(false);
     }

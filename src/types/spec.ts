@@ -265,7 +265,7 @@ export interface PhysicalMetrics {
 }
 
 export interface AiChannelConfig {
-  provider: 'built-in-gemini' | 'openai-compatible' | 'anthropic';
+  provider: 'built-in-gemini' | 'built-in-modelbest' | 'openai-compatible' | 'anthropic';
   baseUrl: string;
   apiKey: string;
   model: string;
