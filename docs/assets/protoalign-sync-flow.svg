@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="360" viewBox="0 0 1040 360" role="img" aria-labelledby="svg-title">
+<title id="svg-title">ProtoAlign Concept Alignment Loop — SpecPatch to Offline HTML Spec</title>
+<defs>
+  <clipPath id="pa-flow-clip"><rect x="0" y="0" width="1040" height="360" rx="16"/></clipPath>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0 1 L9 5 L0 9 Z" fill="#2563eb"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0 1 L9 5 L0 9 Z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0 1 L9 5 L0 9 Z" fill="#b45309"/>
+  </marker>
+  <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0 1 L9 5 L0 9 Z" fill="#475569"/>
+  </marker>
+</defs>
+<g clip-path="url(#pa-flow-clip)" font-family="Arial, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+  <rect x="0" y="0" width="1040" height="360" rx="16" fill="#f4f7fb" stroke="#c8dcf7" stroke-width="1.5"/>
+  <rect x="0" y="0" width="1040" height="64" fill="#102d5d"/>
+  <rect x="20" y="20" width="8" height="24" rx="4" fill="#38bdf8"/>
+  <text x="40" y="31" font-size="18" font-weight="700" fill="#ffffff">ProtoAlign Concept Alignment Loop — SpecPatch to Offline HTML Spec</text>
+  <text x="40" y="49" font-size="12" fill="#bfdbfe">Every parameter edit or AI proposal passes SpecKernel clearance checks before projecting to 4 live views</text>
+  <rect x="32" y="92" width="176" height="164" rx="12" fill="#ffffff" stroke="#ccdbef" stroke-width="1.5"/>
+  <rect x="32" y="92" width="176" height="6" rx="3" fill="#2563eb"/>
+  <text x="46" y="122" font-size="13.5" font-weight="700" fill="#0f172a">1. Edit / ReAct</text>
+  <text x="46" y="150" font-size="11.5" fill="#475569">Inspector sliders or</text>
+  <text x="46" y="170" font-size="11.5" fill="#475569">bounded AI chat</text>
+  <rect x="46" y="228" width="148" height="8" rx="4" fill="#2563eb" opacity="0.2"><animate attributeName="opacity" calcMode="discrete" dur="10s" repeatCount="indefinite" keyTimes="0;0.2;0.4;0.6;0.8;1" values="1;0.18;0.18;0.18;0.18;1"/></rect>
+  <line x1="208" y1="174" x2="232" y2="174" stroke="#64748b" stroke-width="2" marker-end="url(#arr-navy)"/>
+  <rect x="232" y="92" width="176" height="164" rx="12" fill="#ffffff" stroke="#ccdbef" stroke-width="1.5"/>
+  <rect x="232" y="92" width="176" height="6" rx="3" fill="#0f766e"/>
+  <text x="246" y="122" font-size="13.5" font-weight="700" fill="#0f172a">2. Typed SpecPatch</text>
+  <text x="246" y="150" font-size="11.5" fill="#475569">Validated schema diff</text>
+  <text x="246" y="170" font-size="11.5" fill="#475569">against ProductSpec</text>
+  <rect x="246" y="228" width="148" height="8" rx="4" fill="#0f766e" opacity="0.2"><animate attributeName="opacity" calcMode="discrete" dur="10s" repeatCount="indefinite" keyTimes="0;0.2;0.4;0.6;0.8;1" values="0.18;1;0.18;0.18;0.18;0.18"/></rect>
+  <line x1="408" y1="174" x2="432" y2="174" stroke="#64748b" stroke-width="2" marker-end="url(#arr-navy)"/>
+  <rect x="432" y="92" width="176" height="164" rx="12" fill="#ffffff" stroke="#ccdbef" stroke-width="1.5"/>
+  <rect x="432" y="92" width="176" height="6" rx="3" fill="#b45309"/>
+  <text x="446" y="122" font-size="13.5" font-weight="700" fill="#0f172a">3. SpecKernel Gate</text>
+  <text x="446" y="150" font-size="11.5" fill="#475569">Keepout, mounting &amp;</text>
+  <text x="446" y="170" font-size="11.5" fill="#475569">Z-stackup interference</text>
+  <rect x="446" y="228" width="148" height="8" rx="4" fill="#b45309" opacity="0.2"><animate attributeName="opacity" calcMode="discrete" dur="10s" repeatCount="indefinite" keyTimes="0;0.2;0.4;0.6;0.8;1" values="0.18;0.18;1;0.18;0.18;0.18"/></rect>
+  <line x1="608" y1="174" x2="632" y2="174" stroke="#64748b" stroke-width="2" marker-end="url(#arr-navy)"/>
+  <rect x="632" y="92" width="176" height="164" rx="12" fill="#ffffff" stroke="#ccdbef" stroke-width="1.5"/>
+  <rect x="632" y="92" width="176" height="6" rx="3" fill="#2563eb"/>
+  <text x="646" y="122" font-size="13.5" font-weight="700" fill="#0f172a">4. 4-Way Projection</text>
+  <text x="646" y="150" font-size="11.5" fill="#475569">3D + Rough.js Sketch</text>
+  <text x="646" y="170" font-size="11.5" fill="#475569">+ PCB + Screen UX</text>
+  <rect x="646" y="228" width="148" height="8" rx="4" fill="#2563eb" opacity="0.2"><animate attributeName="opacity" calcMode="discrete" dur="10s" repeatCount="indefinite" keyTimes="0;0.2;0.4;0.6;0.8;1" values="0.18;0.18;0.18;1;0.18;0.18"/></rect>
+  <line x1="808" y1="174" x2="832" y2="174" stroke="#64748b" stroke-width="2" marker-end="url(#arr-navy)"/>
+  <rect x="832" y="92" width="176" height="164" rx="12" fill="#ffffff" stroke="#ccdbef" stroke-width="1.5"/>
+  <rect x="832" y="92" width="176" height="6" rx="3" fill="#0f766e"/>
+  <text x="846" y="122" font-size="13.5" font-weight="700" fill="#0f172a">5. HTML Spec Book</text>
+  <text x="846" y="150" font-size="11.5" fill="#475569">Self-contained report</text>
+  <text x="846" y="170" font-size="11.5" fill="#475569">with embedded 3D</text>
+  <rect x="846" y="228" width="148" height="8" rx="4" fill="#0f766e" opacity="0.2"><animate attributeName="opacity" calcMode="discrete" dur="10s" repeatCount="indefinite" keyTimes="0;0.2;0.4;0.6;0.8;1" values="0.18;0.18;0.18;0.18;1;0.18"/></rect>
+  <line x1="120" y1="274" x2="920" y2="274" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="120" cy="274" r="7" fill="#2563eb"><animate attributeName="cx" values="120;320;520;720;920;120" dur="10s" repeatCount="indefinite"/></circle>
+  <rect x="32" y="294" width="976" height="46" rx="10" fill="#102d5d"/>
+  <text x="520" y="322" font-size="12" font-weight="600" text-anchor="middle" fill="#e2e8f0">Key Invariant: AI never guesses dimensions directly; proposals emit typed SpecPatch checked by specKernel.ts</text>
+</g>
+</svg>
