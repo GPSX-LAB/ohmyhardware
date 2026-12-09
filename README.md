@@ -1,4 +1,4 @@
-# ProtoAlign
+# <img src="./docs/assets/logo-spider.svg" width="36" height="36" align="absmiddle" alt="ProtoAlign Logo" /> ProtoAlign
 
 [中文](./README.zh-CN.md) · [Architecture](#architecture) · [Concept Loop](#synchronized-concept-loop) · [Quick Start](#quick-start) · [Core Modules](#core-modules--engines) · [Layout](#repository-layout)
 

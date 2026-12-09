@@ -1,4 +1,4 @@
-# ProtoAlign
+# <img src="./docs/assets/logo-spider.svg" width="36" height="36" align="absmiddle" alt="ProtoAlign Logo" /> ProtoAlign
 
 [English](./README.md) · [系统架构](#系统架构) · [对齐闭环](#概念对齐闭环) · [快速开始](#快速开始) · [核心模块](#核心模块与引擎) · [目录结构](#目录结构)
 
