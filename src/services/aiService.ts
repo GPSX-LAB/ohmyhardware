@@ -20,7 +20,8 @@ export const DEFAULT_AI_CONFIG: AiChannelConfig = {
   imageModel: 'gpt-image-1',
 };
 
-const STORAGE_KEY = 'protoalign_ai_config_v2';
+const STORAGE_KEY = 'ohmyhardware_ai_config_v2';
+const LEGACY_STORAGE_KEY = 'protoalign_ai_config_v2';
 
 export interface GroundingSource {
   title: string;
@@ -34,7 +35,7 @@ export interface GeminiServerStatus {
 
 export function loadAiConfig(): AiChannelConfig {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(LEGACY_STORAGE_KEY);
     if (!raw) return DEFAULT_AI_CONFIG;
     return { ...DEFAULT_AI_CONFIG, ...JSON.parse(raw) };
   } catch {
@@ -306,7 +307,7 @@ export async function runDesignChatTurn(
   }
 
   // Optional custom Anthropic browser-direct provider
-  const systemPrompt = `你是 ProtoAlign 硬件产品定义与工业设计架构师。根据用户的自然语言需求，输出一个 JSON 对象，格式为：
+  const systemPrompt = `你是 OhMyHardware 硬件产品定义与工业设计架构师。根据用户的自然语言需求，输出一个 JSON 对象，格式为：
 { "reply": "中文说明你做了哪些产品定义与结构调整", "patch": { ...只包含需要修改的 ProductSpec 子字段... } }
 严禁加入任何电路走线/网表字段，只关注外形尺寸、外壳风格、物理模块、接口开孔、市场定位或 UX 屏幕页面。`;
 

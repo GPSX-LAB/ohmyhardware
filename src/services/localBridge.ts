@@ -15,9 +15,9 @@ export interface LocalBridgeState {
   fsSyncFileName?: string;
 }
 
-export const COMPANION_BRIDGE_SCRIPT = `// ProtoAlign 本地 MCP / CLI 伴侣桥接脚本 (需 Node.js 18+)
+export const COMPANION_BRIDGE_SCRIPT = `// OhMyHardware 本地 MCP / CLI 伴侣桥接脚本 (需 Node.js 18+)
 // 仅在需要连接本地 Claude Code / Codex CLI / Gemini CLI 或外部 MCP 客户端时运行
-// 用法: npm i ws && node protoalign-bridge.mjs
+// 用法: npm i ws && node ohmyhardware-bridge.mjs
 import { WebSocketServer } from 'ws';
 import { execSync, spawn } from 'child_process';
 
@@ -53,7 +53,7 @@ wss.on('connection', (ws) => {
   });
 });
 
-console.log('ProtoAlign Local MCP Bridge listening on ws://127.0.0.1:' + PORT);`;
+console.log('OhMyHardware Local MCP Bridge listening on ws://127.0.0.1:' + PORT);`;
 
 export class LocalMcpBridgeClient {
   private ws: WebSocket | null = null;
@@ -171,7 +171,7 @@ export async function syncSpecToLocalFile(spec: ProductSpec): Promise<string | n
   if (typeof win.showSaveFilePicker === 'function') {
     const handle = await win.showSaveFilePicker({
       suggestedName: `${spec.meta.id || 'spec'}.json`,
-      types: [{ description: 'ProtoAlign ProductSpec JSON', accept: { 'application/json': ['.json'] } }],
+      types: [{ description: 'OhMyHardware ProductSpec JSON', accept: { 'application/json': ['.json'] } }],
     });
     const writable = await handle.createWritable();
     await writable.write(JSON.stringify(spec, null, 2));

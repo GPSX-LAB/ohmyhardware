@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="360" viewBox="0 0 1040 360" role="img" aria-labelledby="svg-title">
-<title id="svg-title">ProtoAlign 概念对齐闭环 — 从设计修改到离线 HTML 规格书</title>
+<title id="svg-title">OhMyHardware 概念对齐闭环 — 从设计修改到离线 HTML 规格书</title>
 <defs>
   <clipPath id="pa-flow-clip"><rect x="0" y="0" width="1040" height="360" rx="16"/></clipPath>
   <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -19,7 +19,7 @@
   <rect x="0" y="0" width="1040" height="360" rx="16" fill="#f4f7fb" stroke="#c8dcf7" stroke-width="1.5"/>
   <rect x="0" y="0" width="1040" height="64" fill="#102d5d"/>
   <rect x="20" y="20" width="8" height="24" rx="4" fill="#38bdf8"/>
-  <text x="40" y="31" font-size="18" font-weight="700" fill="#ffffff">ProtoAlign 概念对齐闭环 — 从设计修改到离线 HTML 规格书</text>
+  <text x="40" y="31" font-size="18" font-weight="700" fill="#ffffff">OhMyHardware 概念对齐闭环 — 从设计修改到离线 HTML 规格书</text>
   <text x="40" y="49" font-size="12" fill="#bfdbfe">SMIL 动画示意：任何参数改动先过几何内核校验，再同步投影至全部硬件与交互视图</text>
   <rect x="32" y="92" width="176" height="164" rx="12" fill="#ffffff" stroke="#ccdbef" stroke-width="1.5"/>
   <rect x="32" y="92" width="176" height="6" rx="3" fill="#2563eb"/>

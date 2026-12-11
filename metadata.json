@@ -1,5 +1,5 @@
 {
-  "name": "ProtoAlign",
+  "name": "OhMyHardware",
   "description": "纯前端硬件产品定义与外观概念对齐工作台 — 集 Three.js 参数化 3D 外壳、Rough.js 手绘工程草图、PCB 空间占位与干涉检查、屏幕 UX 模拟与独立 HTML 对齐书导出于一体。",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

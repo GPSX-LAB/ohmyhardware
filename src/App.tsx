@@ -39,7 +39,7 @@ import {
   setViewportLayout,
 } from './utils/viewportLayout';
 import { loadAiConfig, saveAiConfig } from './services/aiService';
-import { registerProtoAlignWebMcp } from './services/webMcp';
+import { registerOhMyHardwareWebMcp } from './services/webMcp';
 import { LocalMcpBridgeClient, type LocalBridgeState } from './services/localBridge';
 import type { Viewport3DHandle } from './components/Viewport3D';
 import type { SketchCanvasHandle } from './components/SketchCanvas';
@@ -52,12 +52,15 @@ import { NewProjectModal } from './components/NewProjectModal';
 import { StandardPartsModal } from './components/StandardPartsModal';
 import type { PartCategoryGroup } from './utils/standardPartsLibrary';
 
-const SPEC_STORAGE_KEY = 'protoalign_active_spec_v1';
-const CUSTOM_PROJECTS_STORAGE_KEY = 'protoalign_custom_projects_v1';
+const SPEC_STORAGE_KEY = 'ohmyhardware_active_spec_v1';
+const LEGACY_SPEC_STORAGE_KEY = 'protoalign_active_spec_v1';
+const CUSTOM_PROJECTS_STORAGE_KEY = 'ohmyhardware_custom_projects_v1';
+const LEGACY_CUSTOM_PROJECTS_STORAGE_KEY = 'protoalign_custom_projects_v1';
 
 function loadInitialSpec(): ProductSpec {
   try {
-    const raw = localStorage.getItem(SPEC_STORAGE_KEY);
+    const raw =
+      localStorage.getItem(SPEC_STORAGE_KEY) ?? localStorage.getItem(LEGACY_SPEC_STORAGE_KEY);
     if (!raw) return POCKET_WEATHER_PRESET;
     const parsed = JSON.parse(raw) as ProductSpec;
     if (parsed && parsed.enclosure && parsed.pcb && Array.isArray(parsed.blocks)) {
@@ -71,7 +74,9 @@ function loadInitialSpec(): ProductSpec {
 
 function loadCustomProjects(): ProductSpec[] {
   try {
-    const raw = localStorage.getItem(CUSTOM_PROJECTS_STORAGE_KEY);
+    const raw =
+      localStorage.getItem(CUSTOM_PROJECTS_STORAGE_KEY) ??
+      localStorage.getItem(LEGACY_CUSTOM_PROJECTS_STORAGE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed)) {
@@ -323,7 +328,7 @@ export default function App() {
 
   // Channel 2: Native WebMCP registration + Channel 3 Local Bridge init
   useEffect(() => {
-    const reg = registerProtoAlignWebMcp({
+    const reg = registerOhMyHardwareWebMcp({
       getSpec: () => specRef.current,
       updateSpec: (patch) => {
         const next = applySpecPatch(specRef.current, patch);
@@ -404,7 +409,7 @@ export default function App() {
         {/* Zone 1: Brand Wordmark + Project Switcher + New Project CTA */}
         <div className="flex items-center gap-2 min-w-0 flex-1 max-w-[330px]">
           <span className="font-display text-sm sm:text-base font-bold tracking-tight text-white whitespace-nowrap shrink-0">
-            ProtoAlign
+            OhMyHardware
           </span>
           <span className="h-4 w-px bg-[#262E3D] shrink-0" aria-hidden="true" />
           <label className="flex items-center gap-1.5 text-xs text-slate-400 min-w-0 flex-1">

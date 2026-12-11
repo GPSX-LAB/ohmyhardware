@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 1040 560" role="img" aria-labelledby="svg-title">
-<title id="svg-title">ProtoAlign Architecture — Single ProductSpec JSON Source of Truth</title>
+<title id="svg-title">OhMyHardware 架构 — 单一 ProductSpec JSON 真值源</title>
 <defs>
   <clipPath id="pa-arch-clip"><rect x="0" y="0" width="1040" height="560" rx="16"/></clipPath>
   <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -19,76 +19,76 @@
   <rect x="0" y="0" width="1040" height="560" rx="16" fill="#f4f7fb" stroke="#c8dcf7" stroke-width="1.5"/>
   <rect x="0" y="0" width="1040" height="64" fill="#102d5d"/>
   <rect x="20" y="20" width="8" height="24" rx="4" fill="#38bdf8"/>
-  <text x="40" y="31" font-size="18" font-weight="700" fill="#ffffff">ProtoAlign Architecture — Single ProductSpec JSON Source of Truth</text>
-  <text x="40" y="49" font-size="12" fill="#bfdbfe">Live synchronization across 3D enclosure, engineering sketch, PCB clearance, UX simulator &amp; offline spec book</text>
+  <text x="40" y="31" font-size="18" font-weight="700" fill="#ffffff">OhMyHardware 架构 — 单一 ProductSpec JSON 真值源</text>
+  <text x="40" y="49" font-size="12" fill="#bfdbfe">一次修改，3D 结构、手绘草图、PCB 空间校验、屏幕 UX 与离线规格书实时同步</text>
   <rect x="24" y="82" width="992" height="72" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="44" y="109" font-size="15" font-weight="700" fill="#102d5d">Truth Layer: ProductSpec JSON (src/types/spec.ts · specKernel.ts · specPatch.ts)</text>
-  <text x="44" y="132" font-size="12" fill="#334155">Parametric shell dimensions, keepout zones, stack-up height budgets, standard parts, and UX states</text>
+  <text x="44" y="109" font-size="15" font-weight="700" fill="#102d5d">核心真值层：ProductSpec JSON（src/types/spec.ts · specKernel.ts · specPatch.ts）</text>
+  <text x="44" y="132" font-size="12" fill="#334155">所有几何尺寸、壳体结构、器件禁布区、状态机与标准件库均由单一强类型模型驱动</text>
   <line x1="184" y1="154" x2="184" y2="180" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
   <line x1="520" y1="154" x2="520" y2="180" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
   <line x1="856" y1="154" x2="856" y2="180" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
   <rect x="24" y="186" width="320" height="128" rx="12" fill="#ffffff" stroke="#ccdbef" stroke-width="1.5"/>
   <rect x="24" y="186" width="320" height="6" rx="3" fill="#2563eb"/>
-  <text x="40" y="216" font-size="14.5" font-weight="700" fill="#0f172a">3D Enclosure &amp; Exploded</text>
+  <text x="40" y="216" font-size="14.5" font-weight="700" fill="#0f172a">3D 壳体与爆炸视图</text>
   <rect x="260.0" y="200" width="72.0" height="22" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
   <text x="296.0" y="215" font-size="10.5" font-family="Menlo, Consolas, 'SFMono-Regular', monospace" font-weight="700" text-anchor="middle" fill="#2563eb">Three.js</text>
   <text x="40" y="235" font-size="11.5" fill="#475569">Viewport3D · Three.js 0.187</text>
   <circle cx="46" cy="254" r="2.5" fill="#2563eb"/>
-  <text x="56" y="258" font-size="11.5" fill="#334155">Parametric shell &amp; housing view</text>
+  <text x="56" y="258" font-size="11.5" fill="#334155">参数化壳体与装配间隙预览</text>
   <circle cx="46" cy="274" r="2.5" fill="#2563eb"/>
-  <text x="56" y="278" font-size="11.5" fill="#334155">Explosion slider &amp; X-ray mode</text>
+  <text x="56" y="278" font-size="11.5" fill="#334155">分层爆炸滑块与 X 射线透视</text>
   <rect x="360" y="186" width="320" height="128" rx="12" fill="#ffffff" stroke="#ccdbef" stroke-width="1.5"/>
   <rect x="360" y="186" width="320" height="6" rx="3" fill="#0f766e"/>
-  <text x="376" y="216" font-size="14.5" font-weight="700" fill="#0f172a">Hand-Drawn Sketch</text>
+  <text x="376" y="216" font-size="14.5" font-weight="700" fill="#0f172a">手绘工程草图投影</text>
   <rect x="596.0" y="200" width="72.0" height="22" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
   <text x="632.0" y="215" font-size="10.5" font-family="Menlo, Consolas, 'SFMono-Regular', monospace" font-weight="700" text-anchor="middle" fill="#0f766e">Rough.js</text>
   <text x="376" y="235" font-size="11.5" fill="#475569">SketchCanvas · Rough.js 4.6</text>
   <circle cx="382" cy="254" r="2.5" fill="#0f766e"/>
-  <text x="392" y="258" font-size="11.5" fill="#334155">True-to-dimension projections</text>
+  <text x="392" y="258" font-size="11.5" fill="#334155">真实尺寸比例三视图投影</text>
   <circle cx="382" cy="274" r="2.5" fill="#0f766e"/>
-  <text x="392" y="278" font-size="11.5" fill="#334155">I/O callouts &amp; face-sheet SVG</text>
+  <text x="392" y="278" font-size="11.5" fill="#334155">I/O 标注与 Face Sheet SVG</text>
   <rect x="696" y="186" width="320" height="128" rx="12" fill="#ffffff" stroke="#ccdbef" stroke-width="1.5"/>
   <rect x="696" y="186" width="320" height="6" rx="3" fill="#b45309"/>
-  <text x="712" y="216" font-size="14.5" font-weight="700" fill="#0f172a">PCB Spatial &amp; Clearance</text>
+  <text x="712" y="216" font-size="14.5" font-weight="700" fill="#0f172a">PCB 空间与干涉检查</text>
   <rect x="925.0" y="200" width="79.0" height="22" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
   <text x="964.5" y="215" font-size="10.5" font-family="Menlo, Consolas, 'SFMono-Regular', monospace" font-weight="700" text-anchor="middle" fill="#b45309">Clearance</text>
   <text x="712" y="235" font-size="11.5" fill="#475569">PcbSpatialCanvas · Keepouts</text>
   <circle cx="718" cy="254" r="2.5" fill="#b45309"/>
-  <text x="728" y="258" font-size="11.5" fill="#334155">Mounting holes &amp; keepout zones</text>
+  <text x="728" y="258" font-size="11.5" fill="#334155">器件禁布区与安装孔位置对齐</text>
   <circle cx="718" cy="274" r="2.5" fill="#b45309"/>
-  <text x="728" y="278" font-size="11.5" fill="#334155">Z-stackup budgets &amp; clashes</text>
+  <text x="728" y="278" font-size="11.5" fill="#334155">堆叠高度预算与干涉校核</text>
   <rect x="24" y="332" width="320" height="128" rx="12" fill="#ffffff" stroke="#ccdbef" stroke-width="1.5"/>
   <rect x="24" y="332" width="320" height="6" rx="3" fill="#2563eb"/>
-  <text x="40" y="362" font-size="14.5" font-weight="700" fill="#0f172a">Screen UX Simulator</text>
+  <text x="40" y="362" font-size="14.5" font-weight="700" fill="#0f172a">设备屏幕 UX 模拟器</text>
   <rect x="260.0" y="346" width="72.0" height="22" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
   <text x="296.0" y="361" font-size="10.5" font-family="Menlo, Consolas, 'SFMono-Regular', monospace" font-weight="700" text-anchor="middle" fill="#2563eb">State-UI</text>
-  <text x="40" y="381" font-size="11.5" fill="#475569">UxSimulator · uxStateMachine</text>
+  <text x="40" y="381" font-size="11.5" fill="#475569">UxSimulator · 状态机引擎</text>
   <circle cx="46" cy="400" r="2.5" fill="#2563eb"/>
-  <text x="56" y="404" font-size="11.5" fill="#334155">Screen bound to tactile buttons</text>
+  <text x="56" y="404" font-size="11.5" fill="#334155">物理按键/指示灯联动屏幕</text>
   <circle cx="46" cy="420" r="2.5" fill="#2563eb"/>
-  <text x="56" y="424" font-size="11.5" fill="#334155">Interactive flow &amp; LED states</text>
+  <text x="56" y="424" font-size="11.5" fill="#334155">多界面跳转与交互状态验证</text>
   <rect x="360" y="332" width="320" height="128" rx="12" fill="#ffffff" stroke="#ccdbef" stroke-width="1.5"/>
   <rect x="360" y="332" width="320" height="6" rx="3" fill="#0f766e"/>
-  <text x="376" y="362" font-size="14.5" font-weight="700" fill="#0f172a">Bounded ReAct Chat</text>
+  <text x="376" y="362" font-size="14.5" font-weight="700" fill="#0f172a">受限 ReAct 设计助手</text>
   <rect x="606.0" y="346" width="62.0" height="22" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
   <text x="637.0" y="361" font-size="10.5" font-family="Menlo, Consolas, 'SFMono-Regular', monospace" font-weight="700" text-anchor="middle" fill="#0f766e">ReAct</text>
   <text x="376" y="381" font-size="11.5" fill="#475569">VibePanel · Gemini / WebMCP</text>
   <circle cx="382" cy="400" r="2.5" fill="#0f766e"/>
-  <text x="392" y="404" font-size="11.5" fill="#334155">Geometry-kernel-aware iteration</text>
+  <text x="392" y="404" font-size="11.5" fill="#334155">基于几何内核约束的设计对话</text>
   <circle cx="382" cy="420" r="2.5" fill="#0f766e"/>
-  <text x="392" y="424" font-size="11.5" fill="#334155">Typed SpecPatch exploration</text>
+  <text x="392" y="424" font-size="11.5" fill="#334155">结构化 SpecPatch 分支推演</text>
   <rect x="696" y="332" width="320" height="128" rx="12" fill="#ffffff" stroke="#ccdbef" stroke-width="1.5"/>
   <rect x="696" y="332" width="320" height="6" rx="3" fill="#b45309"/>
-  <text x="712" y="362" font-size="14.5" font-weight="700" fill="#0f172a">Standalone HTML Export</text>
+  <text x="712" y="362" font-size="14.5" font-weight="700" fill="#0f172a">离线 HTML 规格书导出</text>
   <rect x="939.0" y="346" width="65.0" height="22" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
   <text x="971.5" y="361" font-size="10.5" font-family="Menlo, Consolas, 'SFMono-Regular', monospace" font-weight="700" text-anchor="middle" fill="#b45309">HTML+3D</text>
   <text x="712" y="381" font-size="11.5" fill="#475569">htmlReportExporter.ts</text>
   <circle cx="718" cy="400" r="2.5" fill="#b45309"/>
-  <text x="728" y="404" font-size="11.5" fill="#334155">Self-contained offline spec book</text>
+  <text x="728" y="404" font-size="11.5" fill="#334155">单文件自包含离线对齐报告</text>
   <circle cx="718" cy="420" r="2.5" fill="#b45309"/>
-  <text x="728" y="424" font-size="11.5" fill="#334155">Embedded interactive 3D viewer</text>
+  <text x="728" y="424" font-size="11.5" fill="#334155">内嵌可交互 3D 查看器</text>
   <rect x="24" y="478" width="992" height="62" rx="12" fill="#102d5d"/>
-  <text x="44" y="503" font-size="14" font-weight="700" fill="#ffffff">Runtime Stack &amp; Verification: React 19 + TypeScript + Vite 8 + Express 4</text>
-  <text x="44" y="524" font-size="11.5" font-family="Menlo, Consolas, 'SFMono-Regular', monospace" fill="#93c5fd">8 tsx Unit Test Suites (src/utils/*.test.ts)  |  StandardPartsLibrary  |  MIT License</text>
+  <text x="44" y="503" font-size="14" font-weight="700" fill="#ffffff">工程底座与验证：React 19 + TypeScript + Vite 8 + Express 4</text>
+  <text x="44" y="524" font-size="11.5" font-family="Menlo, Consolas, 'SFMono-Regular', monospace" fill="#93c5fd">8 个 tsx 单元测试套件 (src/utils/*.test.ts)  |  StandardPartsLibrary  |  MIT License</text>
 </g>
 </svg>

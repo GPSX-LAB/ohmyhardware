@@ -86,7 +86,7 @@ export function buildStandaloneHtmlReport(spec: ProductSpec, roughSvgMarkup?: st
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>${escapeHtml(spec.meta.name)} — ProtoAlign 硬件产品定义对齐书</title>
+<title>${escapeHtml(spec.meta.name)} — OhMyHardware 硬件产品定义对齐书</title>
 <style>
   :root {
     --bg: #0e1116;
@@ -195,7 +195,7 @@ export function buildStandaloneHtmlReport(spec: ProductSpec, roughSvgMarkup?: st
   <header>
     <div>
       <h1>${escapeHtml(spec.meta.name)}</h1>
-      <div class="sub">${escapeHtml(spec.meta.subtitle)} · ProtoAlign 独立硬件产品对齐书（内置 Three.js WebGL 引擎） · 更新于 ${escapeHtml(spec.meta.updatedAt)}</div>
+      <div class="sub">${escapeHtml(spec.meta.subtitle)} · OhMyHardware 独立硬件产品对齐书（内置 Three.js WebGL 引擎） · 更新于 ${escapeHtml(spec.meta.updatedAt)}</div>
     </div>
     <div>
       <button class="primary" onclick="downloadSpecJson()">下载 ProductSpec JSON</button>
@@ -339,8 +339,8 @@ window.switchSketchTab = function(tab) {
   const xrayInput = document.getElementById('xrayCheck');
   const camBtns = Array.from(document.querySelectorAll('#camBar .cam-btn'));
 
-  const threeApi = typeof window.mountProtoAlignThreeViewer === 'function'
-    ? window.mountProtoAlignThreeViewer(mountEl, SPEC)
+  const threeApi = typeof window.mountOhMyHardwareThreeViewer === 'function'
+    ? window.mountOhMyHardwareThreeViewer(mountEl, SPEC)
     : null;
 
   if (threeApi) {
@@ -491,7 +491,7 @@ export function triggerHtmlReportDownload(spec: ProductSpec, roughSvgMarkup?: st
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `${spec.meta.id || 'protoalign-report'}-alignment-book.html`;
+  a.download = `${spec.meta.id || 'ohmyhardware-report'}-alignment-book.html`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);

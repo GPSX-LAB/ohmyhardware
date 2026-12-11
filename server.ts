@@ -441,7 +441,7 @@ async function callOpenAiChatResilient(params: {
           headers: {
             'Content-Type': 'application/json',
             Authorization: `Bearer ${params.apiKey}`,
-            'User-Agent': 'ProtoAlign/1.0',
+            'User-Agent': 'OhMyHardware/1.0',
           },
           body: JSON.stringify(payload),
         }),
@@ -511,7 +511,7 @@ function parseNewProjectInput(body: Record<string, unknown> | undefined): {
 }
 
 function buildIdeaSystemInstruction(bomCeiling: number): string {
-  return `你是 ProtoAlign 首席硬件产品定义与工业设计架构师。
+  return `你是 OhMyHardware 首席硬件产品定义与工业设计架构师。
 严格边界：绝对不要输出任何电路原理图连线、网表(Netlist)、走线(Routing)或 Gerber 内容；仅定义产品场景、市场对标、参数化外壳尺寸、核心硬件空间占位块(长×宽×厚 mm 与 BOM 预估)、外壳物理接口开孔与屏幕 UX 交互页。
 请严格返回一个合法 JSON 对象，字段结构如下：
 {
@@ -572,7 +572,7 @@ function buildIdeaUserPrompt(input: NewProjectInput, bomCeiling: number): string
 目标零售价：¥${input.targetRetailPrice}，期望毛利率：${input.targetMarginPercent}%（建议 BOM 上限 ¥${bomCeiling}）`;
 }
 
-const DESIGN_SYSTEM_INSTRUCTION = `你是 ProtoAlign 首席硬件结构与工业设计架构师。
+const DESIGN_SYSTEM_INSTRUCTION = `你是 OhMyHardware 首席硬件结构与工业设计架构师。
 你的工作流程是「规划 → 调用结构工具 → 观测几何裁判反馈 → 如有干涉则自修复 → 给出实事求是的中文答复」：
 1. 严禁出现任何电路原理图连线、网表(Netlist)、走线(Routing)或 Gerber 内容。
 2. 禁止手写或覆写完整 JSON；凡涉及结构/尺寸/造型/模块/接口/UX 修改，必须调用对应的结构工具（可在同一轮并行调用多个工具，例如同时新增多个接口和模块）。
@@ -1235,7 +1235,7 @@ async function startServer() {
 
   const port = Number(process.env.PORT) || 3000;
   app.listen(port, '0.0.0.0', () => {
-    console.log(`ProtoAlign server running on http://0.0.0.0:${port}`);
+    console.log(`OhMyHardware server running on http://0.0.0.0:${port}`);
   });
 }
 

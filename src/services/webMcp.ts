@@ -51,7 +51,7 @@ declare global {
     modelContext?: ModelContextLike;
   }
   interface Window {
-    __protoAlignMCP?: {
+    __ohMyHardwareMCP?: {
       nativeSupported: boolean;
       tools: WebMcpToolDefinition[];
       invoke: (name: string, args?: Record<string, unknown>) => Promise<unknown>;
@@ -59,11 +59,11 @@ declare global {
   }
 }
 
-export function registerProtoAlignWebMcp(handlers: WebMcpHandlers): WebMcpRegistrationResult {
+export function registerOhMyHardwareWebMcp(handlers: WebMcpHandlers): WebMcpRegistrationResult {
   const tools: WebMcpToolDefinition[] = [
     {
       name: 'get_product_spec',
-      description: 'Read the complete declarative ProductSpec JSON driving all ProtoAlign views.',
+      description: 'Read the complete declarative ProductSpec JSON driving all OhMyHardware views.',
       inputSchema: { type: 'object', properties: {}, additionalProperties: false },
       annotations: { readOnlyHint: true },
       execute: () => handlers.getSpec(),
@@ -177,7 +177,7 @@ export function registerProtoAlignWebMcp(handlers: WebMcpHandlers): WebMcpRegist
   };
 
   if (typeof window !== 'undefined') {
-    window.__protoAlignMCP = {
+    window.__ohMyHardwareMCP = {
       nativeSupported: nativeApiSupported,
       tools,
       invoke: invokeLocalTool,

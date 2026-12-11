@@ -1,10 +1,10 @@
 {
-  "name": "protoalign",
+  "name": "ohmyhardware",
   "version": "0.1.0",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/GPSX-LAB/protoalign.git"
+    "url": "https://github.com/GPSX-LAB/ohmyhardware.git"
   },
   "type": "module",
   "scripts": {

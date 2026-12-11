@@ -34,14 +34,14 @@ interface StandaloneViewerApi {
 
 declare global {
   interface Window {
-    mountProtoAlignThreeViewer?: (
+    mountOhMyHardwareThreeViewer?: (
       container: HTMLElement,
       spec: ProductSpec,
     ) => StandaloneViewerApi | null;
   }
 }
 
-window.mountProtoAlignThreeViewer = function mountProtoAlignThreeViewer(
+window.mountOhMyHardwareThreeViewer = function mountOhMyHardwareThreeViewer(
   container: HTMLElement,
   spec: ProductSpec,
 ): StandaloneViewerApi | null {
@@ -204,7 +204,7 @@ window.mountProtoAlignThreeViewer = function mountProtoAlignThreeViewer(
       },
     };
   } catch (err) {
-    console.warn('ProtoAlign Three.js standalone viewer fallback triggered:', err);
+    console.warn('OhMyHardware Three.js standalone viewer fallback triggered:', err);
     return null;
   }
 };

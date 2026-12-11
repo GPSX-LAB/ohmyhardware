@@ -5,7 +5,8 @@ import type {
   ViewportWorkspaceState,
 } from '../types/spec';
 
-export const WORKBENCH_UI_PREFS_KEY = 'protoalign_workbench_ui_v1';
+export const WORKBENCH_UI_PREFS_KEY = 'ohmyhardware_workbench_ui_v1';
+const LEGACY_WORKBENCH_UI_PREFS_KEY = 'protoalign_workbench_ui_v1';
 
 export const ALL_VIEWPORT_KINDS: readonly ViewportKind[] = ['3d', 'sketch', 'pcb', 'ux'];
 
@@ -189,7 +190,9 @@ export function loadWorkbenchUiPrefs(viewportWidth?: number): WorkbenchUiPrefs {
   };
   try {
     if (typeof localStorage === 'undefined') return fallback;
-    const raw = localStorage.getItem(WORKBENCH_UI_PREFS_KEY);
+    const raw =
+      localStorage.getItem(WORKBENCH_UI_PREFS_KEY) ??
+      localStorage.getItem(LEGACY_WORKBENCH_UI_PREFS_KEY);
     if (!raw) return fallback;
     const parsed = JSON.parse(raw) as Partial<WorkbenchUiPrefs>;
     return {

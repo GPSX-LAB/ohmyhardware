@@ -297,7 +297,7 @@ export function AiMcpModal({
                   <div className="text-[11px] text-slate-400 mt-0.5">
                     {webMcpSupported
                       ? '已检测到原生 WebMCP 运行时，全部 6 个画布操控工具已自动注册暴露。'
-                      : '当前浏览器尚未开启原生 modelContext 实验标志；已挂载兼容调试注册表 window.__protoAlignMCP，随时可验证全部 6 个工具。'}
+                      : '当前浏览器尚未开启原生 modelContext 实验标志；已挂载兼容调试注册表 window.__ohMyHardwareMCP，随时可验证全部 6 个工具。'}
                   </div>
                 </div>
                 <span
