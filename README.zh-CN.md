@@ -120,7 +120,7 @@ ohmyhardware/
 | 项目 | 定位 | 解决什么问题 | 协议 |
 | :--- | :--- | :--- | :---: |
 | **OhMyHardware** *（本仓库）* | 硬件前期方案对齐 | 改一次 `ProductSpec` JSON，同步更新 3D 外壳、工程草图、PCB 空间检查与屏幕预览，并导出单文件离线 HTML 规格书。 | `MIT` |
-| **[TraceForge](https://github.com/GPSX-LAB/traceforge)** | KiCad 10 布线桥接与核验 | 把 KiCad 电路板转成 `JSON IR v1.0`，安全暂存规则后写入布线结果，并用 `kicad-cli` DRC 逐项核对。 | `MIT` |
+| **[TraceForge](https://github.com/GPSX-LAB/traceforge)** | KiCad 10 PCB 自动布线器 | 直接读写 KiCad 10 完成自动布线，不依赖 Java 或 DSN/SES 中转，安全暂存规则并用 `kicad-cli` DRC 逐项核对。 | `MIT` |
 | **[Open PCB Routing Benchmarks](https://github.com/GPSX-LAB/open-pcb-routing-benchmarks)** | 14 板中立布线评测 | 用 14 块真实开源 KiCad 板（2/4/6 层）和 KiCad 10 官方 DRC 给各类布线器公平打分，含 `99 mm` 金丝雀防作弊检查与 `S1`/`S2` 任务。 | `MIT` |
 
 ## 开源许可

@@ -120,7 +120,7 @@ ohmyhardware/
 | Project | Role | What It Solves | License |
 | :--- | :--- | :--- | :---: |
 | **OhMyHardware** *(this repository)* | Early Product Spec Alignment | Syncs 3D enclosures, 2D engineering sketches, PCB clearance checks, screen states, and offline HTML spec exports from one `ProductSpec` JSON file. | `MIT` |
-| **[TraceForge](https://github.com/GPSX-LAB/traceforge)** | KiCad 10 Routing Bridge | Exports boards to `JSON IR v1.0`, stages rules safely in `/tmp`, writes routes back into KiCad, and cross-checks against `kicad-cli` DRC. | `MIT` |
+| **[TraceForge](https://github.com/GPSX-LAB/traceforge)** | KiCad 10 PCB Auto-Router | Routes KiCad 10 boards without Java or DSN/SES roundtrips, stages rules safely in `/tmp`, cleans silkscreen, and verifies against `kicad-cli` DRC. | `MIT` |
 | **[Open PCB Routing Benchmarks](https://github.com/GPSX-LAB/open-pcb-routing-benchmarks)** | 14-Board Fair Benchmark | Grades any PCB router on 14 real open-source KiCad boards (2L/4L/6L) using KiCad 10 official DRC, `99 mm` canary checks, and `S1`/`S2` tasks. | `MIT` |
 
 ## License
