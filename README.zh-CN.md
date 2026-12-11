@@ -2,7 +2,7 @@
 
 [English](./README.md) · [项目是什么](#项目是什么) · [有什么用](#有什么用) · [能实现什么](#能实现什么) · [目前实现了什么](#目前实现了什么) · [快速开始](#快速开始) · [工具链生态](#gpsx-lab-开源硬件工具链)
 
-![OhMyHardware 硬件前期方案对齐工作台](./docs/assets/ohmyhardware-banner-zh.svg)
+![OhMyHardware 开画 CAD 和 PCB 前的浏览器硬件原型预演工具](./docs/assets/ohmyhardware-banner-zh.svg)
 
 <p align="center">
   <a href="https://react.dev"><img alt="React 19" src="https://img.shields.io/badge/React-19-374151?style=for-the-badge&logo=react&logoColor=white&labelColor=111827"></a>
@@ -15,7 +15,7 @@
 
 ## 项目是什么
 
-**OhMyHardware**（`v0.1.0`）是一款跑在浏览器里的硬件前期方案对齐工具。所有视图都读取同一份 `ProductSpec` JSON 数据（`src/types/spec.ts`）。
+**OhMyHardware**（`v0.1.0`）是开画 CAD 和 PCB 前的浏览器硬件原型预演工具，用来验证外壳尺寸、接口开孔、内部堆叠与屏幕交互。所有视图都读取同一份 `ProductSpec` JSON 数据（`src/types/spec.ts`）。
 
 ---
 

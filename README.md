@@ -2,7 +2,7 @@
 
 [中文](./README.zh-CN.md) · [What It Is](#what-it-is) · [Why Use It](#why-use-it) · [What It Can Do](#what-it-can-do) · [What Is Working Today](#what-is-working-today) · [Quick Start](#quick-start) · [Ecosystem](#gpsx-lab-hardware-and-eda-ecosystem)
 
-![OhMyHardware Early Hardware Product Alignment Workbench](./docs/assets/ohmyhardware-banner.svg)
+![OhMyHardware Browser Hardware Prototyping Workbench](./docs/assets/ohmyhardware-banner.svg)
 
 <p align="center">
   <a href="https://react.dev"><img alt="React 19" src="https://img.shields.io/badge/React-19-374151?style=for-the-badge&logo=react&logoColor=white&labelColor=111827"></a>
@@ -15,7 +15,7 @@
 
 ## What It Is
 
-**OhMyHardware** (`v0.1.0`) is a browser workbench for aligning hardware product specs before CAD and PCB layout start. Every view reads from one `ProductSpec` JSON file (`src/types/spec.ts`).
+**OhMyHardware** (`v0.1.0`) is a browser hardware prototyping workbench used before CAD and PCB layout start. Every view reads from one `ProductSpec` JSON file (`src/types/spec.ts`).
 
 ---
 

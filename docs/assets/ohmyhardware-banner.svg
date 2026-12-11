@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-labelledby="omh-banner-title">
-  <title id="omh-banner-title">OhMyHardware — Hardware Product Definition &amp; Concept Alignment Workbench</title>
+  <title id="omh-banner-title">OhMyHardware: Browser Hardware Prototyping Workbench Before CAD and PCB</title>
   <defs>
     <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0d2248"/>
@@ -78,7 +78,7 @@
     <!-- Left Content -->
     <rect x="44" y="52" width="8" height="44" rx="4" fill="#38bdf8"/>
     <text x="68" y="84" font-size="34" font-weight="700" fill="#ffffff" letter-spacing="-0.4">OhMyHardware</text>
-    <text x="68" y="122" font-size="15.5" fill="#dbeafe">Single-ProductSpec hardware product definition, PCB clearance &amp; concept alignment workbench</text>
+    <text x="68" y="122" font-size="15.5" fill="#dbeafe">Browser hardware prototyping workbench before CAD &amp; PCB: 3D shell, clearance &amp; UX</text>
     <text x="68" y="148" font-size="13.5" fill="#93c5fd">Three.js 3D shell · Rough.js sketch · PCB spatial check · UX simulator · Offline HTML export</text>
 
     <!-- Metric Pills -->
@@ -90,7 +90,7 @@
       <text x="344" y="206" text-anchor="middle" fill="#dbeafe">3D + PCB + UX</text>
 
       <rect x="436" y="182" width="182" height="38" rx="19" fill="#0f5132" stroke="#34d399" stroke-opacity="0.6"/>
-      <text x="527" y="206" text-anchor="middle" fill="#d1fae5">Bounded ReAct AI</text>
+      <text x="527" y="206" text-anchor="middle" fill="#d1fae5">Kernel-Checked AI</text>
 
       <rect x="632" y="182" width="176" height="38" rx="19" fill="#1e3a6d" stroke="#93c5fd" stroke-opacity="0.45"/>
       <text x="720" y="206" text-anchor="middle" fill="#e2e8f0">MIT · Open Source</text>

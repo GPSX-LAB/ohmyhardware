@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-labelledby="omh-banner-zh-title">
-  <title id="omh-banner-zh-title">OhMyHardware — 基于单一 ProductSpec 的硬件产品定义与概念对齐工作台</title>
+  <title id="omh-banner-zh-title">OhMyHardware：开画 CAD 和 PCB 前的浏览器硬件原型预演工具</title>
   <defs>
     <linearGradient id="bg-grad-zh" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0d2248"/>
@@ -78,7 +78,7 @@
     <!-- Left Content -->
     <rect x="44" y="52" width="8" height="44" rx="4" fill="#38bdf8"/>
     <text x="68" y="84" font-size="34" font-weight="700" fill="#ffffff" letter-spacing="-0.4">OhMyHardware</text>
-    <text x="68" y="122" font-size="16" fill="#dbeafe">基于单一 ProductSpec 的硬件产品定义、PCB 空间干涉校验与外观概念对齐工作台</text>
+    <text x="68" y="122" font-size="16" fill="#dbeafe">开画 CAD 与 PCB 前的浏览器硬件原型预演工具：3D 外壳、空间干涉与屏幕交互</text>
     <text x="68" y="148" font-size="13.5" fill="#93c5fd">Three.js 3D 外壳 · 手绘工程草图 · PCB 空间占位 · 屏幕 UX 模拟 · 离线 HTML 规格书</text>
 
     <!-- Metric Pills -->
@@ -90,7 +90,7 @@
       <text x="332" y="206" text-anchor="middle" fill="#dbeafe">3D + PCB + UX</text>
 
       <rect x="424" y="182" width="174" height="38" rx="19" fill="#0f5132" stroke="#34d399" stroke-opacity="0.6"/>
-      <text x="511" y="206" text-anchor="middle" fill="#d1fae5">受限 ReAct 助手</text>
+      <text x="511" y="206" text-anchor="middle" fill="#d1fae5">几何校验 AI 改图</text>
 
       <rect x="612" y="182" width="166" height="38" rx="19" fill="#1e3a6d" stroke="#93c5fd" stroke-opacity="0.45"/>
       <text x="695" y="206" text-anchor="middle" fill="#e2e8f0">MIT · 开源免费</text>
